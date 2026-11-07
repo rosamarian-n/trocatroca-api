@@ -1,56 +1,33 @@
-﻿from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy.orm import Session
-from typing import List
-from datetime import datetime
+import os
 
-from app.database import SessionLocal, engine, Base
-from app import models, schemas
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app import models
+from app.database import Base, engine
+from app.routes.users import router as users_router
 
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title=" Doação Jd Boa Vista API",
-    description="API para doação de itens - Conectando doadores e interessados",
-    version="0.2.0"
+    title="Doação JD Boavista API",
+    description="API para conectar doadores e interessados.",
+    version="0.3.0",
 )
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        os.getenv("FRONTEND_ORIGIN", "https://<seu-site>.netlify.app"),
+        "http://localhost:5500",
+    ],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
-@app.get("/")
-async def root():
-    return {"message": "Bem-vindo à Doação Jd Boa Vista", "status": "online"}
+app.include_router(users_router)
+
 
 @app.get("/health")
-async def health_check():
-    return {"status": "healthy", "version": "0.2.0"}
-
-@app.post("/users", response_model=schemas.UserResponse)
-def create_user(user: schemas.UserCreate, db: Session = Depends(get_db)):
-    # Verificar se email já existe
-    db_user = db.query(models.User).filter(models.User.email == user.email).first()
-    if db_user:
-        raise HTTPException(status_code=400, detail="Email já cadastrado")
-    
-    novo_usuario = models.User(
-        nome=user.nome,
-        email=user.email,
-        senha_hash=user.senha,
-        cidade=user.cidade,
-        telefone=user.telefone
-    )
-    
-    db.add(novo_usuario)
-    db.commit()
-    db.refresh(novo_usuario)
-    
-    return novo_usuario
-
-@app.get("/users", response_model=List[schemas.UserResponse])
-def list_users(db: Session = Depends(get_db)):
-    users = db.query(models.User).all()
-    return users
+def health_check() -> dict[str, str]:
+    return {"status": "healthy", "version": "0.3.0"}

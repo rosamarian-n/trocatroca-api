@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doação JD Boa Vista</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .heart {
+      font-size: 2.8rem;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    header p {
+      color: #666;
+      font-size: 1rem;
+      margin-top: 5px;
+    }
+
+    /* FORM SECTION */
+    .form-section {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 50px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 0.8s ease-out 0.2s backwards;
+    }
+
+    .form-section h2 {
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 18px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2ecc71;
+      box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* DONORS SECTION */
+    .donors-section {
+      animation: fadeIn 0.8s ease-out 0.4s backwards;
+    }
+
+    .donors-section h2 {
+      color: #333;
+      margin-bottom: 30px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .donors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .donor-card {
+      background: white;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border-left: 5px solid #2ecc71;
+      animation: cardAppear 0.5s ease-out both;
+    }
+
+    .donor-card:nth-child(1) { animation-delay: 0.1s; }
+    .donor-card:nth-child(2) { animation-delay: 0.15s; }
+    .donor-card:nth-child(3) { animation-delay: 0.2s; }
+    .donor-card:nth-child(4) { animation-delay: 0.25s; }
+    .donor-card:nth-child(n+5) { animation-delay: 0.3s; }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .donor-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      border-left-color: #ff8c42;
+    }
+
+    .donor-card h3 {
+      color: #2ecc71;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .donor-info {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .donor-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    .donor-icon {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .empty-state-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      opacity: 0.5;
+    }
+
+    .empty-state h3 {
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .empty-state p {
+      color: #aaa;
+    }
+
+    /* LOADING */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+    }
+
+    .spinner {
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #2ecc71;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .message {
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 600;
+      animation: slideDown 0.4s ease-out;
+    }
+
+    .message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .form-section {
+        padding: 25px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .donors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .heart {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <h1>
+        <span class="heart">❤️</span>
+        Doação JD Boa Vista
+      </h1>
+      <p>Transformando vidas através da solidariedade</p>
+    </header>
+
+    <!-- FORM -->
+    <div class="form-section">
+      <h2>🎁 Cadastre-se como Doador</h2>
+      
+      <div id="message"></div>
+
+      <form id="donorForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="cidade">Cidade *</label>
+            <input type="text" id="cidade" name="cidade" placeholder="Sua cidade" required>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn">Cadastrar Doador</button>
+      </form>
+    </div>
+
+    <!-- DONORS LIST -->
+    <div class="donors-section">
+      <h2>💚 Lista de Doadores</h2>
+      <div id="donorsList"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'http://localhost:8000';
+
+    // Elementos do DOM
+    const donorForm = document.getElementById('donorForm');
+    const donorsList = document.getElementById('donorsList');
+    const messageDiv = document.getElementById('message');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Carregar doadores ao abrir a página
+    document.addEventListener('DOMContentLoaded', () => {
+      loadDonors();
+    });
+
+    // Função para carregar doadores
+    async function loadDonors() {
+      try {
+        donorsList.innerHTML = '<div class="loading"><div class="spinner"></div><p>Carregando doadores...</p></div>';
+        
+        const response = await fetch(`${API_URL}/users`);
+        
+        if (!response.ok) {
+          throw new Error(`Erro ao carregar dados: ${response.status}`);
+        }
+
+        const donors = await response.json();
+
+        if (!Array.isArray(donors)) {
+          throw new Error('Resposta inválida do servidor');
+        }
+
+        if (donors.length === 0) {
+          donorsList.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state-icon">😔</div>
+              <h3>Nenhum doador cadastrado ainda</h3>
+              <p>Seja o primeiro a fazer uma diferença!</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Renderizar cards dos doadores
+        donorsList.innerHTML = '<div class="donors-grid">';
+        
+        donors.forEach(donor => {
+          const card = document.createElement('div');
+          card.className = 'donor-card';
+          card.innerHTML = `
+            <h3>${donor.nome}</h3>
+            <div class="donor-info">
+              <div class="donor-item">
+                <span class="donor-icon">✉️</span>
+                <span>${donor.email}</span>
+              </div>
+              <div class="donor-item">
+                <span class="donor-icon">📍</span>
+                <span>${donor.cidade}</span>
+              </div>
+            </div>
+          `;
+          donorsList.querySelector('.donors-grid').appendChild(card);
+        });
+
+        donorsList.innerHTML += '</div>';
+
+      } catch (error) {
+        console.error('Erro ao carregar doadores:', error);
+        donorsList.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">⚠️</div>
+            <h3>Erro ao carregar doadores</h3>
+            <p>${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Enviar novo doador
+    donorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      messageDiv.innerHTML = '';
+
+      try {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        const formData = {
+          nome: document.getElementById('nome').value.trim(),
+          email: document.getElementById('email').value.trim(),
+          cidade: document.getElementById('cidade').value.trim()
+        };
+
+        // Validações básicas
+        if (!formData.nome || !formData.email || !formData.cidade) {
+          showMessage('Preencha todos os campos!', 'error');
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Cadastrar Doador';
+          return;
+        }
+
+        const response = await fetch(`${API_URL}/users`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.detail || `Erro ao cadastrar: ${response.status}`);
+        }
+
+        // Sucesso
+        showMessage('✅ Doador cadastrado com sucesso!', 'success');
+        donorForm.reset();
+        
+        // Recarregar lista após 1 segundo
+        setTimeout(() => {
+          loadDonors();
+        }, 800);
+
+      } catch (error) {
+        console.error('Erro ao enviar doador:', error);
+        showMessage(`❌ Erro: ${error.message}`, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Cadastrar Doador';
+      }
+    });
+
+    // Função auxiliar para mostrar mensagens
+    function showMessage(text, type) {
+      messageDiv.innerHTML = `<div class="message ${type}">${text}</div>`;
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          messageDiv.innerHTML = '';
+        }, 4000);
+      }
+    }
+  </script>
+</body>
+</html>

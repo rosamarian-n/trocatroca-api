@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JD Boa Vista - Doações</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/donations.css') }}">
+  <style>
+    /* Tema Azul/Verde/Laranja com W3.CSS */
+    :root {
+      --dark-blue: #1a2332;
+      --dark-blue-2: #0f1620;
+      --green: #2ecc71;
+      --orange: #ff8c42;
+      --light-text: #ecf0f1;
+      --gray-text: #bdc3c7;
+    }
+
+    body {
+      background-color: var(--dark-blue);
+      color: var(--light-text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Estilos Customizados */
+    .w3-bar {
+      background-color: var(--dark-blue-2) !important;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .w3-bar-item {
+      color: var(--light-text) !important;
+    }
+
+    .w3-bar-item:hover {
+      color: var(--green) !important;
+      transition: all 0.3s ease;
+    }
+
+    .logo-text {
+      background: linear-gradient(135deg, var(--green), var(--orange));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--dark-blue) 0%, rgba(46, 204, 113, 0.1) 50%, rgba(255, 140, 66, 0.05) 100%);
+      padding: 80px 20px;
+      text-align: center;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--light-text), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-section p {
+      font-size: 1.2rem;
+      color: var(--gray-text);
+      margin-bottom: 30px;
+    }
+
+    .btn-donate {
+      background: linear-gradient(135deg, var(--green), #27ae60) !important;
+      color: white !important;
+      padding: 12px 40px !important;
+      border-radius: 10px !important;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(46, 204, 113, 0.3);
+    }
+
+    .btn-donate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(46, 204, 113, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--orange), #e67e22) !important;
+      color: white !important;
+      padding: 12px 40px !important;
+      border-radius: 10px !important;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 25px rgba(255, 140, 66, 0.3);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(255, 140, 66, 0.4);
+    }
+
+    .w3-card {
+      background-color: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(46, 204, 113, 0.2) !important;
+      border-radius: 12px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      animation: fadeInUp 0.6s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .w3-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--green) !important;
+      box-shadow: 0 20px 40px rgba(46, 204, 113, 0.2);
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .w3-card h3 {
+      color: var(--light-text);
+      margin-bottom: 15px;
+    }
+
+    .w3-card p {
+      color: var(--gray-text);
+      line-height: 1.8;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    .stat-label {
+      color: var(--gray-text);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(46, 204, 113, 0.2);
+      border-radius: 12px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      max-width: 600px;
+      margin: 0 auto;
+      animation: slideInUp 0.8s ease;
+    }
+
+    .w3-input {
+      background-color: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(46, 204, 113, 0.3) !important;
+      color: var(--light-text) !important;
+      border-radius: 10px;
+      padding: 12px !important;
+    }
+
+    .w3-input:focus {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-color: var(--green) !important;
+      outline: none;
+      box-shadow: 0 0 20px rgba(46, 204, 113, 0.3);
+    }
+
+    .w3-input::placeholder {
+      color: rgba(236, 240, 241, 0.5) !important;
+    }
+
+    .amount-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(46, 204, 113, 0.3);
+      color: var(--light-text);
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+    }
+
+    .amount-btn:hover,
+    .amount-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--dark-blue);
+      transform: scale(1.05);
+    }
+
+    .progress-section {
+      margin-top: 30px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(46, 204, 113, 0.2);
+    }
+
+    .w3-border-green {
+      border-color: var(--green) !important;
+    }
+
+    .w3-text-green {
+      color: var(--green) !important;
+    }
+
+    .section-alt {
+      background-color: rgba(255, 140, 66, 0.02);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(46, 204, 113, 0.2);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green);
+      border: 1px solid var(--green);
+      margin-right: 10px;
+    }
+
+    .badge-orange {
+      background: rgba(255, 140, 66, 0.2);
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .w3-footer {
+      background-color: var(--dark-blue-2) !important;
+      border-top: 1px solid rgba(46, 204, 113, 0.2);
+      color: var(--light-text) !important;
+    }
+
+    .w3-footer a {
+      color: var(--gray-text);
+      text-decoration: none;
+    }
+
+    .w3-footer a:hover {
+      color: var(--green);
+    }
+
+    .social-links a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: rgba(46, 204, 113, 0.2);
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      transition: all 0.3s ease;
+      margin: 5px 5px 5px 0;
+    }
+
+    .social-links a:hover {
+      background: var(--green);
+      color: var(--dark-blue);
+      transform: translateY(-3px);
+    }
+
+    /* Animações */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2rem;
+      }
+
+      .form-container {
+        padding: 20px;
+      }
+
+      .w3-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<body>
+  <!-- HEADER -->
+  <div class="w3-bar w3-large">
+    <a href="#inicio" class="w3-bar-item w3-wide">
+      <span class="logo-text">💚 JD Boa Vista</span>
+    </a>
+    <div class="w3-bar-item w3-right w3-hide-small">
+      <a href="#inicio" class="w3-bar-item w3-button">Início</a>
+      <a href="#sobre" class="w3-bar-item w3-button">Sobre</a>
+      <a href="#doar" class="w3-bar-item w3-button">Doar</a>
+      <a href="#impacto" class="w3-bar-item w3-button">Impacto</a>
+      <a href="#contato" class="w3-bar-item w3-button">Contato</a>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <div class="hero-section" id="inicio">
+    <h1>Transformar Vidas Através da Solidariedade</h1>
+    <p>Sua doação faz diferença. Juntos, podemos criar um futuro melhor para a comunidade de Boa Vista.</p>
+    <a href="#doar" class="w3-button btn-donate w3-xlarge">Comece a Doar Agora</a>
+  </div>
+
+  <!-- SOBRE SEÇÃO -->
+  <div class="w3-container w3-padding-64" id="sobre">
+    <h2 class="w3-center w3-xlarge w3-margin-bottom">Por Que Sua Ajuda Importa?</h2>
+    
+    <div class="w3-row-padding">
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card">
+          <div class="card-icon">🏥</div>
+          <h3>Saúde</h3>
+          <p>Garantindo acesso a cuidados de saúde preventivo e emergencial para famílias carentes.</p>
+          <div class="w3-row w3-margin-top">
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">256+</div>
+              <div class="stat-label">Pessoas Atendidas</div>
+            </div>
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">12</div>
+              <div class="stat-label">Campanhas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card">
+          <div class="card-icon">📚</div>
+          <h3>Educação</h3>
+          <p>Proporcionando bolsas escolares e programas de capacitação profissional para jovens.</p>
+          <div class="w3-row w3-margin-top">
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">145</div>
+              <div class="stat-label">Bolsistas</div>
+            </div>
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">8</div>
+              <div class="stat-label">Cursos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card">
+          <div class="card-icon">🍽️</div>
+          <h3>Alimentação</h3>
+          <p>Distribuindo alimentos nutritivos e organizando programas de segurança alimentar.</p>
+          <div class="w3-row w3-margin-top">
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">500+</div>
+              <div class="stat-label">Refeições/mês</div>
+            </div>
+            <div class="w3-col s6 stat-box">
+              <div class="stat-value">45</div>
+              <div class="stat-label">Famílias</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO DE DOAÇÃO -->
+  <div class="w3-container w3-padding-64 section-alt" id="doar">
+    <h2 class="w3-center w3-xlarge w3-margin-bottom">Faça Sua Doação</h2>
+    
+    <div class="form-container">
+      <form id="donationForm">
+        <!-- Seleção de Valor -->
+        <div class="w3-margin-bottom">
+          <label class="w3-text-light"><b>Selecione o Valor da Doação</b></label>
+          <div class="w3-row-padding w3-margin-top">
+            <div class="w3-col s6 m3">
+              <button type="button" class="amount-btn w3-block" data-amount="50" onclick="selectAmount(this)">R$ 50</button>
+            </div>
+            <div class="w3-col s6 m3">
+              <button type="button" class="amount-btn w3-block" data-amount="100" onclick="selectAmount(this)">R$ 100</button>
+            </div>
+            <div class="w3-col s6 m3">
+              <button type="button" class="amount-btn w3-block" data-amount="250" onclick="selectAmount(this)">R$ 250</button>
+            </div>
+            <div class="w3-col s6 m3">
+              <button type="button" class="amount-btn w3-block" data-amount="500" onclick="selectAmount(this)">R$ 500</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Valor Customizado -->
+        <label class="w3-text-light"><b>Ou insira um valor customizado</b></label>
+        <input class="w3-input w3-margin-bottom" type="number" id="customAmount" placeholder="R$ 1.000" min="10" step="10">
+
+        <!-- Tipo de Doação -->
+        <label class="w3-text-light"><b>Tipo de Doação</b></label>
+        <select class="w3-input w3-margin-bottom" id="donationType">
+          <option value="">Selecione uma opção</option>
+          <option value="saude">Saúde</option>
+          <option value="educacao">Educação</option>
+          <option value="alimentacao">Alimentação</option>
+          <option value="geral">Fundo Geral</option>
+        </select>
+
+        <!-- Dados do Doador -->
+        <div class="w3-row-padding">
+          <div class="w3-col m6">
+            <label class="w3-text-light"><b>Nome Completo</b></label>
+            <input class="w3-input w3-margin-bottom" type="text" id="donorName" placeholder="Seu nome">
+          </div>
+          <div class="w3-col m6">
+            <label class="w3-text-light"><b>Email</b></label>
+            <input class="w3-input w3-margin-bottom" type="email" id="donorEmail" placeholder="seu@email.com">
+          </div>
+        </div>
+
+        <!-- Privacidade -->
+        <div class="w3-margin-bottom">
+          <label class="w3-text-light">
+            <input type="checkbox" id="anonymousDonate"> Gostaria de manter minha doação anônima
+          </label>
+        </div>
+
+        <!-- Botão de Envio -->
+        <button type="submit" class="w3-button btn-donate w3-block w3-large w3-margin-top" style="margin-bottom: 30px;">
+          💳 Prosseguir para Pagamento
+        </button>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+          <div class="w3-row w3-margin-bottom">
+            <div class="w3-col s6"><span class="w3-text-light"><b>Meta: R$ 50.000</b></span></div>
+            <div class="w3-col s6 w3-text-right"><span class="w3-text-green"><b>R$ 32.500 (65%)</b></span></div>
+          </div>
+          <div class="w3-light-grey" style="height: 12px; border-radius: 10px; overflow: hidden; border: 1px solid rgba(46, 204, 113, 0.3);">
+            <div style="width: 65%; height: 100%; background: linear-gradient(90deg, #2ecc71, #ff8c42); border-radius: 10px; animation: slideInLeft 0.8s ease;"></div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- IMPACTO VISUAL -->
+  <div class="w3-container w3-padding-64" id="impacto">
+    <h2 class="w3-center w3-xlarge w3-margin-bottom">Nosso Impacto em Números</h2>
+    
+    <div class="w3-row-padding">
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card w3-center">
+          <div style="font-size: 3rem; margin: 20px 0;">📊</div>
+          <h3 class="w3-xlarge">950+</h3>
+          <p>Pessoas impactadas em 2025</p>
+        </div>
+      </div>
+
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card w3-center">
+          <div style="font-size: 3rem; margin: 20px 0;">💰</div>
+          <h3 class="w3-xlarge">R$ 180K+</h3>
+          <p>Arrecadado este ano</p>
+        </div>
+      </div>
+
+      <div class="w3-col m4 w3-margin-bottom">
+        <div class="w3-card w3-center">
+          <div style="font-size: 3rem; margin: 20px 0;">🌟</div>
+          <h3 class="w3-xlarge">98%</h3>
+          <p>De satisfação dos beneficiários</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="w3-container w3-padding-64 section-alt w3-center">
+    <h2 class="w3-xlarge w3-margin-bottom">Junte-se a Esse Movimento</h2>
+    <p class="w3-large" style="color: var(--gray-text);">Sua contribuição, por menor que seja, faz grande diferença.</p>
+    <a href="#doar" class="w3-button btn-secondary w3-large w3-margin-top">Começar Jornada de Impacto</a>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="w3-footer w3-padding-64" id="contato">
+    <div class="w3-container">
+      <div class="w3-row">
+        <div class="w3-col m3 w3-margin-bottom">
+          <h4 class="w3-margin-bottom">🌍 JD Boa Vista</h4>
+          <p>Transformando comunidades através de ações solidárias e sustentáveis.</p>
+          <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="w3-col m3 w3-margin-bottom">
+          <h4 class="w3-margin-bottom">Links Rápidos</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#impacto">Nosso Impacto</a></li>
+            <li><a href="#doar">Fazer Doação</a></li>
+            <li><a href="#">Transparência</a></li>
+          </ul>
+        </div>
+
+        <div class="w3-col m3 w3-margin-bottom">
+          <h4 class="w3-margin-bottom">📞 Contato</h4>
+          <p>📧 contato@jdboavista.org.br</p>
+          <p>📱 (95) 98765-4321</p>
+          <p>📍 Boa Vista, Roraima - Brasil</p>
+        </div>
+
+        <div class="w3-col m3 w3-margin-bottom">
+          <h4 class="w3-margin-bottom">Newsletter</h4>
+          <p>Receba novidades sobre nossas campanhas</p>
+          <div style="display: flex; gap: 5px;">
+            <input class="w3-input" type="email" placeholder="seu@email.com" style="flex: 1; background: rgba(255,255,255,0.1) !important;">
+            <button class="w3-button btn-donate" style="padding: 10px 20px;">→</button>
+          </div>
+        </div>
+      </div>
+
+      <hr style="border: 1px solid rgba(46, 204, 113, 0.2);">
+      
+      <div class="w3-center w3-small">
+        <p>&copy; 2025 JD Boa Vista - Todos os direitos reservados | <a href="#">Política de Privacidade</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Selecionar valor de doação
+    function selectAmount(btn) {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('customAmount').value = btn.getAttribute('data-amount');
+    }
+
+    // Limpar seleção ao digitar valor customizado
+    document.getElementById('customAmount').addEventListener('input', () => {
+      document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    });
+
+    // Scroll suave
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(anchor.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Prevenir envio do formulário (substituir com sua API)
+    document.getElementById('donationForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amount = document.getElementById('customAmount').value;
+      const type = document.getElementById('donationType').value;
+      const name = document.getElementById('donorName').value;
+      const email = document.getElementById('donorEmail').value;
+      const anonymous = document.getElementById('anonymousDonate').checked;
+
+      if (!amount || !type) {
+        alert('Preencha todos os campos obrigatórios!');
+        return;
+      }
+
+      // Enviar para sua API
+      console.log({
+        amount,
+        type,
+        name: anonymous ? 'Doador Anônimo' : name,
+        email: anonymous ? null : email
+      });
+
+      alert('Redirecionando para pagamento... (Integre com seu gateway de pagamento)');
+    });
+  </script>
+</body>
+</html>
